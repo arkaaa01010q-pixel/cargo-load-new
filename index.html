@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargo Load</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+        }
+        .papan{
+            position: fixed;
+            left: 20px ;
+        }
+
+        .status{
+            position: fixed;
+            top: 20px;
+            font-size: 20px;
+            height: 20px;
+            width: 205x;
+            background-color: black;
+            color: white;
+            border: 2px solid black;
+            border-radius: 2px;
+            display: none;
+        }
+
+        .btn-bar{
+            position: fixed;
+            display: flex;
+            gap: 4px;
+            border: solid 2px black;
+            height: 30px;
+            width: 470px;
+            bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .btn-class{
+            border-radius: 3px;
+        }
+
+        .btn-class button{
+            border-radius: 3px;
+            border: 2px solid black;
+        }
+
+        .popup{
+            position: fixed;
+            height: 50px;
+            width: 300px;
+            gap: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border:  solid 2px ;
+            border-radius: 4px;
+            top: 20px;
+            display: none;
+        }
+        .popup label{
+            /* position: fixed; */
+            font-weight: 500;
+            left: 20px;
+            align-items: center;
+        }
+        .popup input{
+            width: 180px;
+        }
+
+        canvas{
+            cursor: grab;
+        }
+
+    </style>
+
+</head>
+<body>
+    <div class="papan">
+        <h1>Cargo Load</h1>
+        <h2>(supllay Chars Route Planner)</h2>
+    </div>
+    
+    <div class="status" id="status">Srouchart : 3 Checkpoint</div>
+
+    <div class="btn-bar">
+        <div class="btn-class">
+            <button id="export">Export Map</button>
+        </div>
+        <div class="btn-class">
+            <button id="route">Optimal Route</button>
+        </div>
+        <div class="btn-class">
+            <button id="link">Link Checkpoint</button>
+        </div>
+        <div class="btn-class">
+            <button id="remove">Remove</button>
+        </div>
+        <div class="btn-class">
+            <button id="reset">Reset All</button>
+        </div>
+    </div>
+
+    <div class="popup" id="popup">
+        <label>Craate</label>
+        <div class="popup-row">
+            <input type="text" id="inputName" placeholder="e.g">
+            <button id="create">Create</button>
+        </div>
+    </div>
+
+    <div class="popup" id="popupDistric">
+        <label>Ditance</label>
+        <div class="popup-row">
+            <input type="number" id="penghubung" placeholder="e.g">
+            <button id="confrim">Create</button>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    
+    <script src="script.js"></script>
+    
+</body>
+</html>
